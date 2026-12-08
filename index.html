@@ -204,11 +204,118 @@ footer a{color:var(--ink2)}
 .js .reveal{opacity:0;transform:translateY(16px)}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .reveal{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+
+/* ---- live view ---- */
+.navlinks a.live-link{display:inline-flex;align-items:center;gap:7px}
+.navlinks a.live-link::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 3px rgba(224,115,80,.2);animation:pulse 1.8s infinite}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 3px rgba(224,115,80,.2);animation:pulse 1.8s infinite;flex:none}
+.ldot.ok{background:var(--green);box-shadow:0 0 0 3px rgba(127,180,106,.2)}
+.livestrip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:13px 18px;border:1px solid var(--line2);border-radius:10px;background:var(--console2);font-family:var(--mono);font-size:.74rem;color:var(--ink2);transition:.18s}
+.livestrip:hover{border-color:var(--teal)}
+.livestrip .k{color:var(--terra);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem}
+.livestrip b{color:var(--ink);font-weight:500}
+.livestrip .go{margin-left:auto;color:var(--teal)}
+.livebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;font-family:var(--mono);font-size:.74rem;color:var(--ink2)}
+.livebar #lvClock{color:var(--ink);font-size:.86rem}
+.btn.sm{padding:8px 13px;font-size:.66rem;background:none;cursor:pointer}
+.gauge small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--ink3);margin-top:2px}
+.gauge.na b{color:var(--ink3)}
+.cond{margin-top:16px;border:1px solid var(--line2);border-left:5px solid var(--ink3);border-radius:10px;background:var(--console2);padding:15px 18px;display:none;gap:14px;align-items:flex-start}
+.cond.on{display:flex}
+.cond .ic{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:5px;border:1px solid currentColor;white-space:nowrap}
+.cond p{font-size:.9rem;color:var(--ink2)}
+.cond p b{color:var(--ink)}
+.cond small{display:block;font-family:var(--mono);font-size:.64rem;color:var(--ink3);margin-top:5px}
+.st-normal{color:var(--green)} .st-watch{color:var(--amber)} .st-elevated{color:var(--terra)}
+.cond.normal{border-left-color:var(--green)} .cond.watch{border-left-color:var(--amber)} .cond.elevated{border-left-color:var(--terra)}
+.layers{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.layers label{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:7px;border:1px solid var(--line2);background:var(--console2);color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.layers input{accent-color:var(--teal)}
+.layers i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#lvMap{height:470px;margin-top:14px;border:1px solid var(--line2);border-radius:12px;background:#0a232b;z-index:1}
+.mapnote{font-family:var(--mono);font-size:.66rem;color:var(--ink3);margin-top:9px}
+#lvMap.leaflet-container{font-family:var(--body);background:#0a232b}
+#lvMap .leaflet-popup-content-wrapper,#lvMap .leaflet-popup-tip{background:var(--panel);color:var(--ink);border:1px solid var(--line2)}
+#lvMap .leaflet-popup-content{font-size:.84rem;line-height:1.5;margin:11px 14px}
+#lvMap .leaflet-popup-content b{font-family:var(--disp)}
+#lvMap .leaflet-popup-content .m{font-family:var(--mono);font-size:.68rem;color:var(--ink3)}
+#lvMap a.leaflet-popup-close-button{color:var(--ink2)}
+#lvMap .leaflet-control-attribution{background:rgba(8,26,32,.8)!important;color:var(--ink3)!important}
+#lvMap .leaflet-control-attribution a{color:var(--ink2)!important}
+#lvMap .leaflet-popup-content a{color:var(--teal)}
+#lvMap .osm-dark{filter:invert(1) hue-rotate(185deg) brightness(.78) contrast(.92) saturate(.55)}
+#lvMap .leaflet-tooltip.wlab{background:none;border:0;box-shadow:none;color:#E6F1EF;font-family:var(--mono);font-size:11px;font-weight:500;padding:0}
+#lvMap .leaflet-tooltip.wlab::before{display:none}
+#lvMap .leaflet-bar a{background:var(--panel);color:var(--ink);border-color:var(--line2)}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.kc{background:var(--console2);border:1px solid var(--line);border-radius:10px;padding:14px 15px;position:relative}
+.kc .kn{font-family:var(--disp);font-weight:600;font-size:.95rem}
+.kc .kl{font-family:var(--mono);font-size:.6rem;color:var(--ink3);letter-spacing:.06em}
+.kc .kt{font-family:var(--disp);font-weight:700;font-size:1.5rem;margin-top:6px;line-height:1.1}
+.kc .kd{font-size:.82rem;color:var(--ink2)}
+.kc .km{font-family:var(--mono);font-size:.64rem;color:var(--ink3);margin-top:7px;display:flex;gap:10px;flex-wrap:wrap}
+.kc .km b{color:var(--teal);font-weight:500}
+.kc.wet{border-color:rgba(54,181,204,.55)}
+.kc.wet::after{content:"rain";position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);border:1px solid var(--line2);border-radius:4px;padding:2px 6px}
+@media(max-width:900px){.kgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.kgrid{grid-template-columns:1fr}}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:22px;font-family:var(--mono);font-size:.68rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;flex-wrap:wrap}
+.ctl button{font:inherit;color:var(--ink2);background:var(--console2);border:1px solid var(--line2);border-radius:6px;padding:6px 10px;cursor:pointer;text-transform:uppercase}
+.ctl button[aria-pressed=true]{color:var(--ink);border-color:var(--teal);background:var(--panel2)}
+.chart{position:relative;margin-top:4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font-family:var(--mono);font-size:10px;fill:var(--ink3)}
+.chart .lab{font-family:var(--mono);font-size:10px;fill:var(--ink2)}
+.tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:6px 9px;font-family:var(--mono);font-size:.68rem;color:var(--ink);white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s;z-index:5}
+.tip.on{opacity:1}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.day{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel)}
+.day .dn{font-family:var(--mono);font-size:.62rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+.day .dt{font-family:var(--disp);font-weight:600;margin-top:2px}
+.day .dd{font-size:.78rem;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 14px}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--panel)}
+.stats b{font-family:var(--disp);font-size:1.1rem;display:block}
+.stats span{font-family:var(--mono);font-size:.6rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.aqi{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.aqi b{font-family:var(--disp);font-size:2.6rem;line-height:1}
+.aqi .badge{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:5px;padding:4px 9px}
+.qlist{list-style:none}
+.qlist li{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.qlist li:last-child{border-bottom:none}
+.qlist .mag{font-family:var(--disp);font-weight:700;font-size:1.2rem;text-align:center;border:1px solid var(--line2);border-radius:7px;padding:5px 0}
+.qlist .mag.hi{color:var(--terra);border-color:rgba(224,115,80,.5)}
+.qlist .rg{font-size:.84rem;color:var(--ink)}
+.qlist .rm{font-family:var(--mono);font-size:.62rem;color:var(--ink3)}
+.qlist .ds{font-family:var(--mono);font-size:.7rem;color:var(--ink2);text-align:right}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.svc a.sc{display:flex;flex-direction:column;background:var(--console2);border:1px solid var(--line2);border-radius:11px;padding:20px 22px;transition:.2s;color:var(--ink)}
+.svc a.sc:hover{border-color:var(--teal);transform:translateY(-3px)}
+.sc .sn{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.sc h4{font-family:var(--disp);font-weight:600;font-size:1.1rem;margin:7px 0 6px}
+.sc p{font-size:.85rem;color:var(--ink2);flex:1}
+.sc .su{font-family:var(--mono);font-size:.66rem;color:var(--teal);margin-top:12px}
+.svcnote{font-family:var(--mono);font-size:.68rem;color:var(--ink3);margin-top:12px}
+@media(max-width:860px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+.cams{display:flex;flex-wrap:wrap;margin-top:16px}
+.cams a.chip:hover{border-color:var(--teal);color:var(--teal)}
+.btable.l2p .row{grid-template-columns:170px 1fr 1fr 130px}
+.btable.l2p .c.pl a{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:760px){.btable.l2p .row{grid-template-columns:1fr}}
+.view[data-view=live] .split{align-items:start}
+.srcs{list-style:none;margin-top:22px;border:1px solid var(--line2);border-radius:11px;overflow:hidden}
+.srcs li{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-size:.86rem;flex-wrap:wrap}
+.srcs li:last-child{border-bottom:none}
+.srcs .s{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:4px;border:1px solid currentColor}
+.srcs .t{margin-left:auto;font-family:var(--mono);font-size:.66rem;color:var(--ink3)}
+.na-msg{color:var(--ink3);font-family:var(--mono);font-size:.74rem;padding:18px 0}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}#lvMap{height:380px}.qlist li{grid-template-columns:48px 1fr}.qlist .ds{grid-column:2;text-align:left}}
 </style>
 <script>document.documentElement.classList.add('js');</script></head>
 <body><div class="topbar"><div class="wrap">
       <a class="logo" href="#overview" data-route="overview"><span class="dot"></span>SEMARANG&nbsp;<span style="color:var(--teal)">///</span>&nbsp;SMART CITY</a>
-      <nav class="navlinks"><a href="#overview" data-route="overview" class="navbtn">Overview</a><a href="#roadmap" data-route="roadmap" class="navbtn">Roadmap</a><a href="#domains" data-route="domains" class="navbtn">Domains</a><a href="#delivery" data-route="delivery" class="navbtn">Delivery</a></nav></div></div><section class="view" data-view="overview">
+      <nav class="navlinks"><a href="#overview" data-route="overview" class="navbtn">Overview</a><a href="#roadmap" data-route="roadmap" class="navbtn">Roadmap</a><a href="#domains" data-route="domains" class="navbtn">Domains</a><a href="#delivery" data-route="delivery" class="navbtn">Delivery</a><a href="#live" data-route="live" class="navbtn live-link">Live</a></nav></div></div><section class="view" data-view="overview">
 <div class="hero"><div class="wrap">
   <span class="eyebrow">00 / Semarang Smart City · 2026–2035</span>
   <h1><span class="l1">The land sinks.</span><br><span class="l2">The tide rises.</span><br><span class="l3">Ten years to act.</span></h1>
@@ -216,6 +323,7 @@ footer a{color:var(--ink2)}
   <div class="cta">
     <a class="btn primary" href="#roadmap" data-route="roadmap">View the roadmap →</a>
     <a class="btn" href="#domains" data-route="domains">Explore the six domains</a>
+    <a class="btn" href="#live" data-route="live">See Semarang live</a>
   </div>
 
   <div class="gauges reveal">
@@ -226,6 +334,7 @@ footer a{color:var(--ink2)}
     <div class="gauge"><b>25<span class="u">%</span></b><span>PT mode share '35</span></div>
     <div class="gauge"><b>99<span class="u">%</span></b><span>pump uptime</span></div>
   </div>
+  <a class="livestrip" href="#live" data-route="live"><span class="ldot"></span><span class="k">Live now</span><span id="lsBody">Loading city readings…</span><span class="go">Open live view →</span></a>
 </div></div>
 
 <section><div class="wrap reveal">
@@ -410,10 +519,124 @@ footer a{color:var(--ink2)}
     <a class="jcard" href="#domains" data-route="domains"><div class="jn">02 / Domains</div><h4>The six programs →</h4><p>What the money actually builds.</p></a>
   </div>
 </div></section>
-</section><footer><div class="wrap">
+</section><section class="view" data-view="live">
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">04 / Live city</span>
+  <h1 style="font-size:clamp(2.3rem,5.5vw,3.8rem)"><span class="l1">Semarang,</span> <span class="l2">right now.</span></h1>
+  <p class="lede">The plan says where the city is going. This page shows where it is today: weather in all 16 kecamatan, rain, tide, air quality and earthquakes from BMKG and Open-Meteo, refreshed every 10 minutes, next to the city's own monitoring services.</p>
+  <div class="livebar"><span class="ldot" id="lvDot"></span><span id="lvClock">--:--:-- WIB</span><span id="lvStatus" aria-live="polite">Loading live data…</span><button class="btn sm" id="lvRefresh" type="button">Refresh now</button></div>
+  <div class="gauges" id="lvGauges">
+    <div class="gauge na"><b>—</b><span>Temperature</span></div>
+    <div class="gauge na"><b>—</b><span>Humidity</span></div>
+    <div class="gauge na"><b>—</b><span>Rain next 3 h</span></div>
+    <div class="gauge na"><b>—</b><span>Air quality</span></div>
+    <div class="gauge na"><b>—</b><span>Sea level</span></div>
+    <div class="gauge na"><b>—</b><span>Wind</span></div>
+  </div>
+  <div class="cond" id="lvCond" role="status"></div>
+</div></div>
+
+<section><div class="wrap reveal">
+  <span class="eyebrow">City map</span>
+  <h2 class="statement">The city <span class="t">on one screen.</span></h2>
+  <p class="sub">Live BMKG forecast points for every kecamatan, with the river stations, pump houses and flood-prone areas the city already watches. Click any point for details.</p>
+  <div class="layers" id="lvLayers">
+    <label><input type="checkbox" data-layer="weather" checked><i style="background:var(--teal)"></i>Weather · live</label>
+    <label><input type="checkbox" data-layer="rivers" checked><i style="background:var(--violet)"></i>River stations</label>
+    <label><input type="checkbox" data-layer="pumps" checked><i style="background:var(--amber)"></i>Pumps &amp; polders</label>
+    <label><input type="checkbox" data-layer="flood" checked><i style="background:var(--terra)"></i>Flood-prone areas</label>
+  </div>
+  <div id="lvMap" role="region" aria-label="Map of Semarang with live weather points and monitoring locations"></div>
+  <p class="mapnote">Only the weather points are live. River stations, pumps and flood-prone areas are approximate locations for orientation. For current water levels, open Pantau Banjir.</p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="eyebrow">16 kecamatan · BMKG</span>
+  <h2 class="statement">Weather, <span class="t">district by district.</span></h2>
+  <p class="sub">The current 3-hour BMKG forecast slot for one reference kelurahan in each kecamatan.</p>
+  <div class="ctl" role="group" aria-label="Sort districts">Sort
+    <button type="button" data-sort="name" aria-pressed="true">Name</button>
+    <button type="button" data-sort="rain" aria-pressed="false">Rain</button>
+    <button type="button" data-sort="temp" aria-pressed="false">Temperature</button>
+  </div>
+  <div class="kgrid" id="lvKec"><p class="na-msg">Loading BMKG forecasts…</p></div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="eyebrow">Water</span>
+  <h2 class="statement">Rain from above, <span class="o">tide from the sea.</span></h2>
+  <p class="sub">In Semarang, floods happen when heavy rain meets a high tide on sinking ground. These two panels show both inputs.</p>
+  <div class="split">
+    <div class="card"><h3>Rain · next 24 hours <span class="mono" style="font-size:.72rem;color:var(--ink3)">(mm per hour)</span></h3><div class="chart" id="lvRain"><p class="na-msg">Loading…</p></div><div class="days" id="lvDaily"></div></div>
+    <div class="card"><h3>Sea level · next 36 hours</h3><div class="chart" id="lvTide"><p class="na-msg">Loading…</p></div><div class="note" id="lvTideNote">Modelled sea level off the Semarang coast. This is not a tide-gauge reading.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="eyebrow">Air &amp; ground</span>
+  <h2 class="statement">What we breathe, <span class="t">what shakes.</span></h2>
+  <div class="split">
+    <div class="card"><h3>Air quality</h3><div id="lvAir"><p class="na-msg">Loading…</p></div></div>
+    <div class="card"><h3>Recent earthquakes · BMKG</h3><div id="lvQuake"><p class="na-msg">Loading…</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="eyebrow">City monitoring services</span>
+  <h2 class="statement">What the city <span class="t">already runs.</span></h2>
+  <p class="sub">Pemkot Semarang's Pantau Semar network covers live CCTV, AI waste monitoring, river levels and complaints. These links open the official services; this page does not copy their data.</p>
+  <div class="svc">
+    <a class="sc" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener"><span class="sn">Pantau Semar</span><h4>CCTV map ↗</h4><p>A city map of CCTV points covering traffic, rivers, pumps, flood-prone spots, toll roads, tourism sites and RT/RW, with a nearest-camera search.</p><span class="su">pantausemar.semarangkota.go.id</span></a>
+    <a class="sc" href="https://pantausemar.semarangkota.go.id/dashboard" target="_blank" rel="noopener"><span class="sn">Pantau Semar</span><h4>Integrated CCTV dashboard ↗</h4><p>A grid of live camera streams, filtered by category and kelurahan.</p><span class="su">/dashboard</span></a>
+    <a class="sc" href="https://pantausemar.semarangkota.go.id/analitik" target="_blank" rel="noopener"><span class="sn">Pantau Semar · AISSA</span><h4>AI waste monitoring ↗</h4><p>Computer vision on CCTV at waste collection points (TPS) rates how full each one is and ranks the cleanest and dirtiest sites.</p><span class="su">/analitik</span></a>
+    <a class="sc" href="https://pantaubanjir.semarangkota.go.id/" target="_blank" rel="noopener"><span class="sn">Pantau Banjir</span><h4>River water levels ↗</h4><p>Readings from river monitoring stations, with trends and Siaga/Awas alert levels, plus weather by kecamatan.</p><span class="su">pantaubanjir.semarangkota.go.id</span></a>
+    <a class="sc" href="https://laporsemar.semarangkota.go.id/" target="_blank" rel="noopener"><span class="sn">Lapor Semar</span><h4>Report a problem ↗</h4><p>The city's complaint channel. Reports go to the agency responsible, with escalation when they are not resolved.</p><span class="su">laporsemar.semarangkota.go.id</span></a>
+    <a class="sc" href="tel:112"><span class="sn">Darurat 112</span><h4>Emergency line · call 112</h4><p>Free 24-hour emergency number for fire, ambulance, police and disasters.</p><span class="su">tel: 112</span></a>
+  </div>
+  <div class="cams" aria-label="CCTV categories on Pantau Semar">
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">Pantau Lalin</a>
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">Pantau Pompa Air</a>
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">Rawan Genangan Air</a>
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">Sungai</a>
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">Pantau Ruas Tol</a>
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">Pariwisata</a>
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">CCTV RT RW</a>
+    <a class="chip" href="https://pantausemar.semarangkota.go.id/" target="_blank" rel="noopener">Kantor Pemerintahan</a>
+  </div>
+  <p class="svcnote">Services are operated by Pemerintah Kota Semarang and Diskominfo Kota Semarang. This site is independent and not affiliated with them.</p>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="eyebrow">From live signal to plan</span>
+  <h2 class="statement">Today's feed, <span class="t">tomorrow's platform.</span></h2>
+  <p class="sub">Each live signal on this page maps to a program in the master plan. The gap between the two columns is the work.</p>
+  <div class="btable l2p">
+    <div class="row h"><div class="c">Signal</div><div class="c">Today</div><div class="c">In the plan</div><div class="c">Domain</div></div>
+    <div class="row"><div class="c dom">Rain &amp; tide</div><div class="c have">Public forecasts. No official per-kelurahan nowcast.</div><div class="c gap"><b>1–3 hr inundation nowcasts</b> per kelurahan via WhatsApp and sirens</div><div class="c pl"><a href="#domains" data-route="domains" data-domain="0">Flood →</a></div></div>
+    <div class="row"><div class="c dom">River levels</div><div class="c have">A handful of Pantau Banjir stations, with no open API</div><div class="c gap"><b>~200 hydromet sensors</b> + pump SCADA, all public (Phase 1)</div><div class="c pl"><a href="#domains" data-route="domains" data-domain="0">Flood →</a></div></div>
+    <div class="row"><div class="c dom">CCTV</div><div class="c have">Viewable streams on Pantau Semar</div><div class="c gap"><b>One Traffic Management Center</b> + adaptive signals at ~120 junctions</div><div class="c pl"><a href="#domains" data-route="domains" data-domain="2">Traffic →</a></div></div>
+    <div class="row"><div class="c dom">Waste (AISSA)</div><div class="c have">AI on CCTV at a few dozen TPS</div><div class="c gap"><b>Fill-level sensing at ~150 largest TPS</b> → dynamic dispatch</div><div class="c pl"><a href="#domains" data-route="domains" data-domain="3">Waste →</a></div></div>
+    <div class="row"><div class="c dom">Complaints</div><div class="c have">Lapor Semar channel</div><div class="c gap"><b>Tracking ID + SLA + public resolution stats</b> for every complaint</div><div class="c pl"><a href="#domains" data-route="domains" data-domain="4">Services →</a></div></div>
+    <div class="row"><div class="c dom">Air quality</div><div class="c have">Modelled estimates only. No open ground-sensor feed.</div><div class="c gap">A <b>candidate open dataset</b> for the City Data Platform and IoT network</div><div class="c pl"><a href="#domains" data-route="domains" data-domain="0">Environment →</a></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap reveal">
+  <span class="eyebrow">Sources &amp; status</span>
+  <h2 class="statement">Where the numbers come from.</h2>
+  <p class="sub">Each feed is fetched separately. If one fails, its panel says so; this page never fills a gap with invented numbers.</p>
+  <ul class="srcs" id="lvSources"><li class="na-msg">Loading…</li></ul>
+  <div class="jump">
+    <a class="jcard" href="#domains" data-route="domains"><div class="jn">02 / Domains</div><h4>The six programs →</h4><p>What closes the gap between today's feeds and the platform.</p></a>
+    <a class="jcard" href="#roadmap" data-route="roadmap"><div class="jn">01 / Roadmap</div><h4>When it happens →</h4><p>Hydromet sensing and the TMC arrive in Phase 1.</p></a>
+    <a class="jcard" href="#overview" data-route="overview"><div class="jn">00 / Overview</div><h4>Back to start →</h4><p>The problem, the strategy, the program map.</p></a>
+  </div>
+</div></section>
+</section>
+<footer><div class="wrap">
   <div><div class="t">Semarang Smart City Master Plan 2026–2035</div>
   <div style="color:var(--ink2);font-size:.9rem;margin-top:4px">"Semarang Tangguh, Terhubung, Melayani" — Resilient · Connected · Serving</div></div>
-  <div class="m">Indicative figures · DED costing is a Phase 0 deliverable<br>Prepared June 2026 · Replace placeholder data before official use</div>
+  <div class="m">Indicative figures · DED costing is a Phase 0 deliverable<br>Prepared June 2026 · Replace placeholder data before official use<br>Live data: BMKG · Open-Meteo · map © OpenStreetMap contributors<br>Independent project, not affiliated with Pemkot Semarang</div>
 </div></footer>
 <script>
 
@@ -510,7 +733,275 @@ window.runDelivery=function(){
 };
 
 
-const VIEWS=['overview','roadmap','domains','delivery'];
+/* ================= LIVE CITY ================= */
+(function(){
+const TZ='Asia/Jakarta', REFRESH=10*60*1000;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fmt=(d,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false,...o}).format(d);
+const wib=t=>new Date(t.length<=16?t+':00+07:00':t);            // Open-Meteo local times carry no offset
+const hh=t=>t.slice(11,16);
+const day=t=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,weekday:'short',day:'numeric',month:'short'}).format(wib(t+'T12:00'));
+const n1=v=>v==null?'—':(+v).toFixed(1);
+const n0=v=>v==null?'—':Math.round(v).toLocaleString('en-US');
+const WMO={0:'Clear',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',80:'Light showers',81:'Showers',82:'Violent showers',95:'Thunderstorm',96:'Thunderstorm, hail',99:'Thunderstorm, hail'};
+const wmo=c=>WMO[c]||'—';
+const dir=d=>d==null?'':['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];
+function aqiCat(v){
+  if(v==null) return null;
+  const C=[[50,'Good','#7FB46A'],[100,'Moderate','#E0A24A'],[150,'Unhealthy for sensitive groups','#E07350'],[200,'Unhealthy','#E25C5C'],[300,'Very unhealthy','#B587C9'],[1e9,'Hazardous','#B0445E']];
+  const c=C.find(x=>v<=x[0]); return {label:c[1],color:c[2]};
+}
+const src=k=>DATA&&DATA.sources[k]&&DATA.sources[k].ok?DATA.sources[k].data:null;
+
+let DATA=null,lastOk=0,loading=null,map=null,sortBy='name';
+const layers={};
+
+/* ---------- data ---------- */
+function load(){
+  if(loading) return loading;
+  setStatus('Updating…',false);
+  loading=(async()=>{
+    let p=null;
+    try{ const r=await fetch('/api/city',{headers:{accept:'application/json'}}); if(r.ok) p=await r.json(); }catch(e){}
+    if(!p||!p.sources){   // no edge function (local preview): fetch the public feeds from the browser
+      try{ const m=await import('./lib/citydata.mjs'); p=await m.fetchCityData(); }catch(e){ console.warn('[live] direct fetch failed',e); }
+    }
+    if(p&&p.sources){ DATA=p; lastOk=Date.now(); }
+    try{ render(); }finally{ loading=null; }
+  })();
+  return loading;
+}
+
+function setStatus(text,ok){
+  const s=$('lvStatus'); if(s) s.textContent=text;
+  const d=$('lvDot'); if(d) d.classList.toggle('ok',!!ok);
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderStrip();
+  if(!DATA){ setStatus('Live data unavailable. Check your connection and try Refresh.',false); renderSources(); return; }
+  const ok=Object.values(DATA.sources).filter(s=>s.ok).length, all=Object.keys(DATA.sources).length;
+  const at=new Date(DATA.generatedAt);
+  setStatus(`Updated ${fmt(at)} WIB · ${ok}/${all} feeds live · next refresh ${fmt(new Date(Math.max(Date.now(),at.getTime())+REFRESH))}`,ok>0);
+  renderGauges(); renderCond(); renderKec(); renderRain(); renderTide(); renderAir(); renderQuakes(); renderSources();
+  if(map) drawWeatherLayer();
+}
+
+function renderStrip(){
+  const b=$('lsBody'); if(!b) return;
+  const f=src('forecast'),a=src('air'),s=src('sea');
+  if(!f&&!a&&!s){ b.textContent=DATA?'Live feeds are unavailable right now.':'Loading city readings…'; return; }
+  const parts=[];
+  if(f) parts.push(`<b>${n1(f.current.temp)}°C</b> ${esc(wmo(f.current.code))}`, `Rain next 3 h <b>${n1(f.rain3h)} mm</b>`);
+  if(a) parts.push(`AQI <b>${n0(a.aqi)}</b>`);
+  if(s) parts.push(`Sea <b>${s.level>=0?'+':''}${(+s.level).toFixed(2)} m</b>`);
+  parts.push(`${fmt(new Date(DATA.generatedAt))} WIB`);
+  b.innerHTML=parts.join(' · ');
+}
+
+function gauge(v,u,label,sub){
+  const na=v==null||v==='—';
+  return `<div class="gauge${na?' na':''}"><b>${na?'—':esc(v)}${!na&&u?`<span class="u">${u}</span>`:''}</b><span>${label}</span>${sub?`<small>${esc(sub)}</small>`:'<small>&nbsp;</small>'}</div>`;
+}
+function renderGauges(){
+  const f=src('forecast'),a=src('air'),s=src('sea'),c=f&&f.current,cat=a&&aqiCat(a.aqi);
+  $('lvGauges').innerHTML=[
+    gauge(c?n1(c.temp):null,'°C','Temperature',c?`feels like ${n1(c.feels)}°C`:'unavailable'),
+    gauge(c?n0(c.humidity):null,'%','Humidity',c?wmo(c.code):'unavailable'),
+    gauge(f?n1(f.rain3h):null,' mm','Rain next 3 h',f?`${n0(f.maxProb6h)}% max chance · 6 h`:'unavailable'),
+    gauge(a?n0(a.aqi):null,'','Air quality (US AQI)',cat?cat.label:'unavailable'),
+    gauge(s?((s.level>=0?'+':'')+(+s.level).toFixed(2)):null,' m','Sea level',s?(s.rising?'tide rising':'tide falling'):'unavailable'),
+    gauge(c?n0(c.wind):null,' km/h','Wind',c?`from ${dir(c.windDir)}`:'unavailable'),
+  ].join('');
+}
+
+function renderCond(){
+  const el=$('lvCond'),c=DATA.conditions;
+  if(!c){ el.className='cond'; return; }
+  const ic={normal:'● Normal',watch:'▲ Watch',elevated:'■ Elevated'}[c.level];
+  const msg=c.level==='normal'
+    ? 'No heavy rain in the forecast for the next few hours.'
+    : `Watch for: <b>${c.reasons.map(esc).join(' and ')}</b>${c.wettest?`. Wettest district right now: <b>${esc(c.wettest)}</b>`:''}.`;
+  el.className='cond on '+c.level;
+  el.innerHTML=`<span class="ic st-${c.level}">${ic}</span><p>${msg}<small>${esc(c.note)} <a href="https://pantaubanjir.semarangkota.go.id/" target="_blank" rel="noopener">Pantau Banjir ↗</a></small></p>`;
+}
+
+function renderKec(){
+  const el=$('lvKec'),w=src('weather');
+  if(!w){ el.innerHTML='<p class="na-msg">BMKG forecasts are unavailable right now.</p>'; return; }
+  const L=[...w.locations];
+  if(sortBy==='rain') L.sort((a,b)=>(b.now.tp||0)-(a.now.tp||0)||a.kecamatan.localeCompare(b.kecamatan));
+  else if(sortBy==='temp') L.sort((a,b)=>(b.now.t??-99)-(a.now.t??-99));
+  else L.sort((a,b)=>a.kecamatan.localeCompare(b.kecamatan));
+  el.innerHTML=L.map(l=>{const n=l.now;return `<div class="kc${n.tp>=1?' wet':''}">
+    <div class="kn">${esc(l.kecamatan)}</div><div class="kl">Kel. ${esc(l.kelurahan)} · slot ${esc((n.local||'').slice(11,16))}</div>
+    <div class="kt">${n.t??'—'}°</div><div class="kd">${esc(n.descEn||n.desc)}</div>
+    <div class="km"><span>rain <b>${n1(n.tp)} mm</b></span><span>hum <b>${n.hu??'—'}%</b></span><span>wind <b>${n1(n.ws)}</b> ${esc(n.wd||'')}</span></div></div>`;}).join('')
+    +(w.partial?'<p class="na-msg">Some districts did not respond this round.</p>':'');
+}
+
+/* ---------- charts (inline SVG, single series each) ---------- */
+function hover(box,svg,n,x0,step,text,mark){
+  const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
+  const move=e=>{
+    const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sx=vb.width/r.width;
+    const i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left)*sx-x0)/step)));
+    const p=mark(i);
+    tip.innerHTML=text(i);tip.style.left=(p.x/sx)+'px';tip.style.top=(p.y/sx)+'px';tip.classList.add('on');
+  };
+  svg.addEventListener('pointermove',move);
+  svg.addEventListener('pointerleave',()=>{tip.classList.remove('on');mark(-1);});
+}
+
+function renderRain(){
+  const box=$('lvRain'),f=src('forecast');
+  if(!f||!f.hourly.length){ box.innerHTML='<p class="na-msg">Rain forecast unavailable right now.</p>'; $('lvDaily').innerHTML=''; return; }
+  const H=f.hourly,W=520,Ht=180,pl=34,pr=8,pt=12,pb=24,iw=W-pl-pr,ih=Ht-pt-pb;
+  const max=Math.max(2,Math.ceil(Math.max(...H.map(h=>h.precip||0))));
+  const step=iw/H.length,bw=Math.max(2,step-2),y=v=>pt+ih-(v/max)*ih;
+  const bar=(x,v)=>{const h=Math.max(0,ih-(y(v)-pt)),t=pt+ih-h,r=Math.min(4,h,bw/2);
+    return h<=0?'':`<path d="M${x},${pt+ih}V${t+r}Q${x},${t} ${x+r},${t}H${x+bw-r}Q${x+bw},${t} ${x+bw},${t+r}V${pt+ih}Z" fill="#36B5CC"/>`;};
+  let g='';
+  [0,max/2,max].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(83,160,176,.18)"/><text class="ax" x="${pl-6}" y="${y(v)+3}" text-anchor="end">${+v.toFixed(1)}</text>`;});
+  H.forEach((h,i)=>{const x=pl+i*step+1;g+=bar(x,h.precip||0);if(i%3===0)g+=`<text class="ax" x="${x+bw/2}" y="${Ht-6}" text-anchor="middle">${hh(h.time)}</text>`;});
+  g+=`<line id="rainX" x1="0" x2="0" y1="${pt}" y2="${pt+ih}" stroke="#9FBCC1" stroke-dasharray="2 3" opacity="0"/>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Hourly rain forecast for the next 24 hours, total ${n1(f.rain24h)} millimetres">${g}</svg>`;
+  const svg=box.querySelector('svg'),xl=svg.querySelector('#rainX');
+  hover(box,svg,H.length,pl+step/2,step,
+    i=>`${hh(H[i].time)} WIB · <b>${n1(H[i].precip)} mm</b> · ${n0(H[i].prob)}% chance`,
+    i=>{if(i<0){xl.setAttribute('opacity',0);return{x:0,y:0};}const cx=pl+i*step+step/2;xl.setAttribute('x1',cx);xl.setAttribute('x2',cx);xl.setAttribute('opacity',1);return{x:cx,y:Math.min(y(H[i].precip||0),pt+ih-6)};});
+  $('lvDaily').innerHTML=f.daily.map(d=>`<div class="day"><div class="dn">${esc(day(d.date))}</div><div class="dt">${n0(d.min)}–${n0(d.max)}°C</div><div class="dd">${esc(wmo(d.code))} · ${n1(d.precip)} mm · ${n0(d.prob)}%</div></div>`).join('');
+}
+
+function lineChart(box,series,{W=520,Ht=180,unit='',label,fmtV=v=>v,marks=[],color='#36B5CC',xEvery=6}){
+  const pl=40,pr=10,pt=14,pb=24,iw=W-pl-pr,ih=Ht-pt-pb,vals=series.map(s=>s.v);
+  let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo||1)*.15;lo-=pad;hi+=pad;
+  const x=i=>pl+(series.length<2?0:i*iw/(series.length-1)),y=v=>pt+ih-((v-lo)/(hi-lo))*ih;
+  const d=series.map((s,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(s.v).toFixed(1)}`).join('');
+  let g='';
+  [lo+pad,(lo+hi)/2,hi-pad].forEach(v=>{g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(83,160,176,.18)"/><text class="ax" x="${pl-6}" y="${y(v)+3}" text-anchor="end">${fmtV(v)}</text>`;});
+  g+=`<text class="ax" x="${pl-6}" y="${pt-4}" text-anchor="end">${unit}</text>`;
+  series.forEach((s,i)=>{if(i%xEvery===0)g+=`<text class="ax" x="${x(i)}" y="${Ht-6}" text-anchor="middle">${hh(s.t)}</text>`;});
+  g+=`<path d="${d}L${x(series.length-1)},${pt+ih}L${x(0)},${pt+ih}Z" fill="${color}" opacity=".08"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  marks.forEach(m=>{const i=m.i;if(i<0||i>=series.length)return;const up=m.above!==false;
+    g+=`<circle cx="${x(i)}" cy="${y(series[i].v)}" r="4" fill="${color}" stroke="#0B1F26" stroke-width="2"/><text class="lab" x="${x(i)}" y="${y(series[i].v)+(up?-10:18)}" text-anchor="middle">${esc(m.text)}</text>`;});
+  g+=`<line class="cx" x1="0" x2="0" y1="${pt}" y2="${pt+ih}" stroke="#9FBCC1" stroke-dasharray="2 3" opacity="0"/><circle class="cd" r="5" fill="${color}" stroke="#0B1F26" stroke-width="2" opacity="0"/>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${esc(label)}">${g}</svg>`;
+  const svg=box.querySelector('svg'),cl=svg.querySelector('.cx'),cd=svg.querySelector('.cd'),step=series.length<2?iw:iw/(series.length-1);
+  hover(box,svg,series.length,pl,step,
+    i=>`${hh(series[i].t)} WIB · <b>${fmtV(series[i].v)}${unit==='m'?' m':''}</b>`,
+    i=>{if(i<0){cl.setAttribute('opacity',0);cd.setAttribute('opacity',0);return{x:0,y:0};}
+      const cx=x(i),cy=y(series[i].v);cl.setAttribute('x1',cx);cl.setAttribute('x2',cx);cl.setAttribute('opacity',1);
+      cd.setAttribute('cx',cx);cd.setAttribute('cy',cy);cd.setAttribute('opacity',1);return{x:cx,y:cy-6};});
+}
+
+function renderTide(){
+  const box=$('lvTide'),s=src('sea');
+  if(!s||s.series.length<2){ box.innerHTML='<p class="na-msg">Sea-level model unavailable right now.</p>'; return; }
+  const ser=s.series.map(p=>({t:p.time,v:p.level}));
+  const idx=t=>ser.findIndex(p=>p.t===t);
+  const marks=[{i:0,text:'now',above:false}].concat(s.extremes.filter(e=>e.type==='high').slice(0,2).map(e=>({i:idx(e.time),text:`high ${hh(e.time)}`})))
+    .concat(s.extremes.filter(e=>e.type==='low').slice(0,2).map(e=>({i:idx(e.time),text:`low ${hh(e.time)}`,above:false})));
+  lineChart(box,ser,{unit:'m',label:'Modelled sea level for the next 36 hours',fmtV:v=>(v>=0?'+':'')+v.toFixed(2),marks});
+  const nh=s.extremes.find(e=>e.type==='high');
+  $('lvTideNote').innerHTML=`Now <b>${(s.level>=0?'+':'')+s.level.toFixed(2)} m</b>, ${s.rising?'rising':'falling'}${nh?` · next high ${hh(nh.time)} WIB at ${(nh.level>=0?'+':'')+nh.level.toFixed(2)} m`:''}. Modelled sea level off the Semarang coast (Open-Meteo Marine); not a tide-gauge reading.`;
+}
+
+function renderAir(){
+  const box=$('lvAir'),a=src('air');
+  if(!a){ box.innerHTML='<p class="na-msg">Air-quality model unavailable right now.</p>'; return; }
+  const c=aqiCat(a.aqi);
+  box.innerHTML=`<div class="aqi"><b>${n0(a.aqi)}</b><span class="badge" style="color:${c?c.color:'var(--ink3)'}">${esc(c?c.label:'—')}</span><span class="mono" style="font-size:.66rem;color:var(--ink3)">US AQI · ${esc(hh(a.time))} WIB</span></div>
+    <div class="stats"><div><b>${n1(a.pm25)}</b><span>PM2.5 µg/m³</span></div><div><b>${n1(a.pm10)}</b><span>PM10 µg/m³</span></div><div><b>${n0(a.o3)}</b><span>O₃ µg/m³</span></div><div><b>${n1(a.no2)}</b><span>NO₂ µg/m³</span></div></div>
+    <div class="chart" id="lvAirChart"></div>
+    <div class="note">Modelled by CAMS via Open-Meteo, not a ground monitor. For reference, the WHO 24-hour PM2.5 guideline is 15 µg/m³.</div>`;
+  const ser=(a.last24||[]).filter(p=>p.aqi!=null).map(p=>({t:p.time,v:p.aqi}));
+  if(ser.length>1) lineChart($('lvAirChart'),ser,{Ht:130,unit:'AQI',label:'US AQI over the last 24 hours',fmtV:v=>Math.round(v),color:'#9FBCC1'});
+}
+
+function renderQuakes(){
+  const box=$('lvQuake'),q=src('quakes');
+  if(!q){ box.innerHTML='<p class="na-msg">BMKG earthquake feed unavailable right now.</p>'; return; }
+  const nr=q.nearest;
+  box.innerHTML=(nr?`<p style="color:var(--ink2);font-size:.86rem;margin-bottom:8px">Nearest recent event: <b style="color:var(--ink)">M${esc(nr.mag)}</b>, ${n0(nr.distanceKm)} km from Semarang (${esc(nr.date)}).</p>`:'')
+    +`<ul class="qlist">${q.recent.slice(0,5).map(e=>`<li><span class="mag${e.mag>=5?' hi':''}">${esc(e.mag)}</span>
+      <div><div class="rg">${esc(e.region)}</div><div class="rm">${esc(e.date)} ${esc(e.clock)} · depth ${esc(e.depth)}${e.felt?` · felt: ${esc(e.felt.length>70?e.felt.slice(0,70)+'…':e.felt)}`:''}${e.tsunami?` · ${esc(e.tsunami)}`:''}</div></div>
+      <span class="ds">${n0(e.distanceKm)} km</span></li>`).join('')}</ul>
+    <div class="note">Magnitude ≥ 5 events and felt events across Indonesia, newest first. Distance is from central Semarang.</div>`;
+}
+
+function renderSources(){
+  const el=$('lvSources'); if(!el) return;
+  if(!DATA){ el.innerHTML='<li class="na-msg">Live feeds could not be reached.</li>'; return; }
+  el.innerHTML=Object.values(DATA.sources).map(s=>`<li><span class="s ${s.ok?'st-normal':'st-elevated'}">${s.ok?'live':'failed'}</span>
+    <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><span class="t">${s.ok?'fetched '+fmt(new Date(DATA.generatedAt))+' WIB':esc(s.error)}</span></li>`).join('');
+}
+
+/* ---------- map (Leaflet, loaded on first visit to #live) ---------- */
+const RIVERS=[['Mangkang Kulon · Kali Plumbon',-6.968,110.300],['Mangunharjo',-6.956,110.318],['Tugu Soeharto · Kali Garang',-7.028,110.400],
+  ['Jembatan BKT · Banjir Kanal Timur',-6.993,110.454],['Tlogosari · Sungai Tenggang',-6.977,110.466],['Rowosari · DAS Babon',-7.060,110.476],['Jabungan',-7.082,110.456]];
+const PUMPS=[['Polder Tawang',-6.9648,110.4278],['Rumah Pompa Mberok',-6.9693,110.4222],['Polder Kali Banger',-6.9595,110.4385],
+  ['Rumah Pompa Kartini',-6.9795,110.4355],['Pompa Kali Tenggang',-6.9555,110.4590],['Pompa Kali Sringin',-6.9525,110.4705]];
+const FLOOD=[['Kaligawe',-6.9555,110.4560],['Tambak Lorok',-6.9480,110.4390],['Tanjung Mas',-6.9470,110.4230],['Bandarharjo',-6.9550,110.4165],
+  ['Kemijen',-6.9570,110.4360],['Terboyo',-6.9500,110.4720],['Trimulyo · Genuk',-6.9440,110.4860],['Mangkang',-6.9650,110.2950]];
+
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    l.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';l.crossOrigin='';document.head.appendChild(l);
+    const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';s.crossOrigin='';s.onload=res;s.onerror=rej;document.head.appendChild(s);
+  });
+}
+function initMap(){
+  if(map){ map.invalidateSize(); return; }
+  map=L.map('lvMap',{scrollWheelZoom:false}).setView([-7.005,110.405],12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'osm-dark',
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  const pt=(lat,lon,color,r,html)=>L.circleMarker([lat,lon],{radius:r,color,weight:2,fillColor:color,fillOpacity:.35}).bindPopup(html);
+  layers.flood=L.layerGroup(FLOOD.map(([n,a,b])=>L.circle([a,b],{radius:650,color:'#E07350',weight:1,fillColor:'#E07350',fillOpacity:.14})
+    .bindPopup(`<b>${n}</b><br>Frequently flooded by rain and tidal inundation (rob).<br><span class="m">approximate area · not a live reading</span>`)));
+  layers.pumps=L.layerGroup(PUMPS.map(([n,a,b])=>pt(a,b,'#E0A24A',6,`<b>${n}</b><br>Drainage pump / polder.<br><span class="m">approximate location · status on Pantau Semar CCTV</span>`)));
+  layers.rivers=L.layerGroup(RIVERS.map(([n,a,b])=>pt(a,b,'#B587C9',7,`<b>${n}</b><br>River level monitoring station.<br><a href="https://pantaubanjir.semarangkota.go.id/" target="_blank" rel="noopener">Current level on Pantau Banjir ↗</a><br><span class="m">approximate location</span>`)));
+  layers.weather=L.layerGroup();
+  ['flood','pumps','rivers','weather'].forEach(k=>layers[k].addTo(map));
+  document.querySelectorAll('#lvLayers input').forEach(i=>i.addEventListener('change',()=>{const g=layers[i.dataset.layer];i.checked?g.addTo(map):map.removeLayer(g);}));
+  drawWeatherLayer();
+}
+function drawWeatherLayer(){
+  if(!map) return;
+  layers.weather.clearLayers();
+  const w=src('weather'); if(!w) return;
+  w.locations.forEach(l=>{
+    if(l.lat==null) return;
+    const n=l.now,tp=n.tp||0;
+    L.circleMarker([l.lat,l.lon],{radius:9+Math.min(tp,10),color:'#36B5CC',weight:2,fillColor:'#36B5CC',fillOpacity:Math.min(.8,.25+tp/10)})
+      .bindPopup(`<b>${esc(l.kecamatan)}</b><br>${esc(n.descEn||n.desc)} · ${n.t??'—'}°C<br>Rain ${n1(n.tp)} mm · Humidity ${n.hu??'—'}% · Wind ${n1(n.ws)} km/h ${esc(n.wd||'')}<br><span class="m">BMKG · Kel. ${esc(l.kelurahan)} · slot ${esc((n.local||'').slice(11,16))} WIB</span>`)
+      .bindTooltip(`${n.t??'—'}°`,{permanent:true,direction:'center',className:'wlab'})
+      .addTo(layers.weather);
+  });
+}
+
+/* ---------- wiring ---------- */
+window.runLive=function(){
+  if(!DATA&&!loading) load();
+  loadLeaflet().then(initMap).catch(()=>{$('lvMap').innerHTML='<p class="na-msg" style="padding:18px">The map library could not load. All readings below still work.</p>';});
+};
+document.querySelectorAll('.ctl [data-sort]').forEach(b=>b.addEventListener('click',()=>{
+  sortBy=b.dataset.sort;document.querySelectorAll('.ctl [data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderKec();
+}));
+$('lvRefresh').addEventListener('click',()=>load());
+document.addEventListener('click',e=>{const a=e.target.closest('[data-domain]');if(a&&typeof sel==='function')sel(+a.dataset.domain);});
+setInterval(()=>{const c=$('lvClock');if(c)c.textContent=fmt(new Date(),{second:'2-digit'})+' WIB';},1000);
+setInterval(()=>{if(!document.hidden)load();},REFRESH);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastOk>REFRESH)load();});
+load();
+})();
+
+const VIEWS=['overview','roadmap','domains','delivery','live'];
 function showView(name){
   if(!VIEWS.includes(name)) name='overview';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.dataset.view===name));
@@ -518,6 +1009,7 @@ function showView(name){
   const v=document.querySelector('.view[data-view="'+name+'"]');
   if(v) v.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));   // ensure content visible
   if(name==='delivery' && window.runDelivery) window.runDelivery();
+  if(name==='live' && window.runLive) window.runLive();
   window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
   document.title = 'Semarang Smart City — ' + name.charAt(0).toUpperCase()+name.slice(1);
 }
