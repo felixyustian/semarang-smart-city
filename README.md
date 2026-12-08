@@ -42,6 +42,12 @@ north coast subsides. This plan is built on three theses:
   - a table that maps each live signal to its master-plan program
 
   A live strip on the Overview page shows the headline readings.
+- **Bilingual: English and Bahasa Indonesia** — an EN · ID switcher in the top bar
+  translates every page, including the generated phase, domain and KPI content and the
+  Live view (dates, numbers and BMKG weather text follow the language). The first visit
+  follows the browser language (Indonesian browsers get ID); the choice is remembered,
+  and `?lang=id` or `?lang=en` in a link forces a language. 中文 (Chinese) is shown as
+  *coming soon*. The four infographic plates and the `docs/` files are English only.
 - **Hash-based routing** — five views (Overview · Roadmap · Domains · Delivery · Live) switch
   client-side with working browser back/forward and shareable deep links
   (e.g. `/#domains`).
