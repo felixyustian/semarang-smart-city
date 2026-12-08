@@ -1,0 +1,7 @@
+{
+  "name": "semarang-smart-city",
+  "private": true,
+  "type": "module",
+  "description": "Semarang Smart City Master Plan microsite with a live city data view",
+  "engines": { "node": ">=18" }
+}
